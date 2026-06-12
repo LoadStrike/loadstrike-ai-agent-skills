@@ -1,0 +1,35 @@
+---
+description: LoadStrike SDK load testing guidance for C#, Go, Java, Python, TypeScript, and JavaScript
+globs:
+  - "**/*"
+alwaysApply: false
+---
+
+# LoadStrike SDK Rules
+
+Use when writing or reviewing LoadStrike load, performance, stress, UI, transaction, traffic mix, event-stream, portal reporting, reporting sink, cluster, or Autopilot code.
+
+Supported packages: C# `LoadStrike`, Go `loadstrike.com/sdk/go`, Java `com.loadstrike:loadstrike`, Python `LoadStrike`/`loadstrike_sdk`, TypeScript/JavaScript `@loadstrike/loadstrike-sdk`.
+
+Model correctly:
+
+- Scenario = independently scheduled workload path.
+- Step = measured operation inside one scenario.
+- Simulation = load pattern.
+- Traffic Mix = weighted split of one total load across scenarios.
+- Tracking = source/destination correlation.
+
+Implementation rules:
+
+- Reuse expensive clients and close them.
+- Read runner keys from environment, config, or secrets.
+- Use placeholders for missing secrets.
+- Return LoadStrike success/failure responses from steps.
+- Add thresholds only for measurable acceptance criteria.
+
+Strictly prohibited:
+
+- No licence validation bypass, skip, disable, mock, patch, override, or weakening.
+- No user-facing licensing API URL override.
+- No SDK/private runtime/signature/artifact/entitlement tampering.
+- No real secrets in code, logs, reports, tags, or metrics.

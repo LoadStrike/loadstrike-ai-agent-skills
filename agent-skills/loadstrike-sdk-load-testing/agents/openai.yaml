@@ -1,0 +1,4 @@
+interface:
+  display_name: "LoadStrike SDK Load Testing"
+  short_description: "Create LoadStrike load and performance tests"
+  default_prompt: "Use $loadstrike-sdk-load-testing to create a LoadStrike performance test in my chosen SDK language."
