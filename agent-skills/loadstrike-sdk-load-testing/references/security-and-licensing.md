@@ -20,7 +20,7 @@ Use one of these patterns:
 
 ## When A Feature Requires A Plan
 
-Some features are plan-gated, such as Traffic Mix, Trace-To-Test Autopilot, reporting sinks, and advanced enterprise configuration. If a run fails because the key is not entitled, tell the user to use a runner key attached to the right LoadStrike plan. Do not suggest code workarounds.
+Some features are plan-gated, such as Traffic Mix, accessibility testing, browser Web Vitals, gRPC endpoints, WebSocket endpoints, Trace-To-Test Autopilot, reporting sinks, and advanced enterprise configuration. If a run fails because the key is not entitled, tell the user to use a runner key attached to the right LoadStrike plan. Do not suggest code workarounds.
 
 ## Safe Test Data
 

@@ -1,6 +1,6 @@
 # LoadStrike SDK Guidance
 
-Use this guidance when creating, reviewing, or updating LoadStrike load, performance, stress, UI, transaction, event-stream, portal reporting, reporting sink, traffic mix, cluster, or Autopilot tests.
+Use this guidance when creating, reviewing, or updating LoadStrike load, performance, stress, UI, accessibility, browser Web Vitals, transaction, event-stream, gRPC, WebSocket, portal reporting, reporting sink, traffic mix, cluster, or Autopilot tests.
 
 ## Supported SDKs
 
@@ -30,6 +30,9 @@ Use Traffic Mix, not steps, when the user wants 600/300/100 rps out of 1000 rps.
 - Online reporting and comparison: portal reporting.
 - Local reports: HTML, CSV, TXT, Markdown formats.
 - External observability: Business/Enterprise reporting sinks.
+- Accessibility check: Business/Enterprise `LoadStrikeAccessibility`, one check by default with no simulation.
+- Browser Web Vitals: Business/Enterprise `LoadStrikeBrowserWebVitals`, one measurement by default with no simulation.
+- gRPC/WebSocket workflows: Business/Enterprise protocol endpoint definitions with user-provided client callbacks.
 - Distributed execution: cluster settings and explicit node roles.
 - Trace starter: Autopilot readiness review before build/run.
 

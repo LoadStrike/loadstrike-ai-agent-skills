@@ -2,7 +2,7 @@
 
 Use this context for LoadStrike SDK work.
 
-LoadStrike supports C#, Go, Java, Python, TypeScript, and JavaScript SDKs. Create scenarios for workload paths, steps for measured operations, simulations for load, Traffic Mix for weighted lane distribution, tracking for distributed transactions, portal reporting for online run comparison, local report formats for artifacts, and reporting sinks for Business/Enterprise observability export.
+LoadStrike supports C#, Go, Java, Python, TypeScript, and JavaScript SDKs. Create scenarios for workload paths, steps for measured operations, simulations for load, Traffic Mix for weighted lane distribution, tracking for distributed transactions across HTTP, gRPC, WebSocket, and event systems, portal reporting for online run graphs, local report formats for artifacts, reporting sinks for Business/Enterprise observability export, and Business/Enterprise accessibility or browser Web Vitals checks that run once unless load is explicitly requested.
 
 Use valid runner keys from environment/config/secrets. Never hard-code real keys.
 

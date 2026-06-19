@@ -37,9 +37,15 @@ Use reporting sinks on Business and Enterprise when the user wants realtime data
 - Splunk HEC
 - OpenTelemetry Collector
 
+## Accessibility And Browser Web Vitals
+
+Use `LoadStrikeAccessibility` on Business and Enterprise plans for WCAG/axe/Lighthouse-style checks. It should run as a single check with no simulation by default. Add simulations only when the user explicitly wants load while running accessibility checks.
+
+Use `LoadStrikeBrowserWebVitals` on Business and Enterprise plans for LCP, INP, CLS, FCP, and TTFB budgets. It should also run once by default unless load is requested.
+
 ## Event And Transaction Testing
 
-Use cross-platform tracking when the business outcome completes downstream. Supported endpoint families include HTTP, Kafka, RabbitMQ, NATS, Redis Streams, AWS SQS, Azure Event Hubs, Push Diffusion, and delegate-based streams.
+Use cross-platform tracking when the business outcome completes downstream. Supported endpoint families include HTTP, gRPC, WebSocket, Kafka, RabbitMQ, NATS, Redis Streams, AWS SQS, Azure Event Hubs, Push Diffusion, and delegate-based streams.
 
 Use matching selectors such as `header:X-Correlation-Id` or `json:$.trackingId`.
 

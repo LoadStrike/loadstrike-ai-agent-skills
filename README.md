@@ -1,6 +1,6 @@
 # LoadStrike AI Agent Skills
 
-Installable AI guidance for creating LoadStrike load, performance, stress, UI, transaction, event-stream, and reporting tests in the user's chosen SDK language.
+Installable AI guidance for creating LoadStrike load, performance, stress, UI, accessibility, browser Web Vitals, transaction, event-stream, gRPC, WebSocket, and reporting tests in the user's chosen SDK language.
 
 This repository packages the same LoadStrike guidance for multiple AI coding agents:
 
@@ -92,12 +92,14 @@ Every package in this repo enforces these rules:
 
 - Basic API load tests
 - UI load tests with Playwright or Selenium
+- Accessibility checks that run once by default and only generate load when a simulation is explicitly added
+- Browser Web Vitals checks for LCP, INP, CLS, FCP, and TTFB budgets
 - Stress and soak tests
 - Weighted traffic mixes for business-path distributions
 - Multi-step scenarios with thresholds and custom metrics
 - Portal reporting and local HTML/CSV/TXT/Markdown reports
 - Business or Enterprise reporting sinks
-- Cross-platform transaction correlation across HTTP and event systems
+- Cross-platform transaction correlation across HTTP, gRPC, WebSocket, and event systems
 - Existing-traffic observation with correlation windows
 - Clustered and distributed runs
 - Trace-To-Test Autopilot starter generation when the user has an eligible plan and a valid runner key

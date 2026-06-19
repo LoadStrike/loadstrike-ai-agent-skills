@@ -302,6 +302,28 @@ Set ForDuration to the observation window.
 Do not add load simulations.
 ```
 
+## Accessibility And Web Vitals Pattern
+
+Use this shape when the user wants quality gates without generated load. Add simulations only when they explicitly ask for load.
+
+```text
+Create a LoadStrikeAccessibility or LoadStrikeBrowserWebVitals scenario.
+Set the absolute URL and budgets.
+Run the user's checker or browser measurement callback once.
+Return violation details or metric values.
+Register the scenario with a valid Business/Enterprise runner key.
+Do not attach load simulations unless the user asks for accessibility or vitals under load.
+```
+
+## gRPC And WebSocket Endpoint Pattern
+
+```text
+Use GrpcEndpointDefinition or WebSocketEndpointDefinition for protocol tracking workflows.
+Reuse generated gRPC clients or project WebSocket helpers.
+Bind stable metadata/message fields for correlation.
+Keep payloads redacted in names, messages, reports, and tags.
+```
+
 ## UI Load Test Pattern
 
 ```text

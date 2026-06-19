@@ -17,7 +17,10 @@ When asked to create or modify LoadStrike tests, use the user's chosen SDK langu
 - Use simulations for load.
 - Use Traffic Mix for weighted distribution across scenario lanes.
 - Use tracking when success is visible in a downstream system.
-- Use portal reporting only when online reporting/comparison is wanted.
+- Use portal reporting only when online reporting and run graphs are wanted.
+- Use `LoadStrikeAccessibility` for Business/Enterprise accessibility checks that run once unless load is requested.
+- Use `LoadStrikeBrowserWebVitals` for Business/Enterprise LCP, INP, CLS, FCP, and TTFB budgets.
+- Use gRPC/WebSocket endpoint definitions for Business/Enterprise protocol tracking workflows.
 
 ## Code Quality
 

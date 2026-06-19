@@ -7,7 +7,7 @@ alwaysApply: false
 
 # LoadStrike SDK Rules
 
-Use when writing or reviewing LoadStrike load, performance, stress, UI, transaction, traffic mix, event-stream, portal reporting, reporting sink, cluster, or Autopilot code.
+Use when writing or reviewing LoadStrike load, performance, stress, UI, accessibility, browser Web Vitals, transaction, traffic mix, event-stream, gRPC, WebSocket, portal reporting, reporting sink, cluster, or Autopilot code.
 
 Supported packages: C# `LoadStrike`, Go `loadstrike.com/sdk/go`, Java `com.loadstrike:loadstrike`, Python `LoadStrike`/`loadstrike_sdk`, TypeScript/JavaScript `@loadstrike/loadstrike-sdk`.
 
@@ -26,6 +26,8 @@ Implementation rules:
 - Use placeholders for missing secrets.
 - Return LoadStrike success/failure responses from steps.
 - Add thresholds only for measurable acceptance criteria.
+- Use Business/Enterprise accessibility and browser Web Vitals helpers as single checks by default; add simulations only when requested.
+- Use Business/Enterprise gRPC/WebSocket endpoint definitions for protocol tracking with user-provided client callbacks.
 
 Strictly prohibited:
 

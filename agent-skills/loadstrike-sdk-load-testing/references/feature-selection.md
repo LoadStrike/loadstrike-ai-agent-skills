@@ -84,6 +84,41 @@ Business and Enterprise observability sinks include:
 
 Use sinks when the user wants LoadStrike realtime events and metrics in their own observability stack. Keep sink credentials in infra config or secrets.
 
+## Accessibility Testing
+
+Use `LoadStrikeAccessibility` on Business and Enterprise plans when the user wants a WCAG/axe/Lighthouse-style accessibility check in the same SDK language as their performance tests.
+
+Default shape:
+
+- Create one accessibility scenario with the target URL and violation budgets.
+- Run one check without load simulations and without warm-up.
+- Return the URL plus violation details from the user's checker callback.
+- Add load simulations only when the user explicitly asks to measure accessibility behavior under load.
+
+Good use cases include pre-release accessibility gates, smoke checks for important pages, and CI checks that should produce LoadStrike reports without generating traffic volume.
+
+## Browser Web Vitals
+
+Use `LoadStrikeBrowserWebVitals` on Business and Enterprise plans when the user wants browser quality budgets for LCP, INP, CLS, FCP, or TTFB.
+
+Default shape:
+
+- Create one browser Web Vitals scenario with an absolute URL and metric budgets.
+- Measure through the user's browser tooling callback, such as Playwright plus browser performance APIs or Lighthouse-derived values.
+- Run once by default with no warm-up or load simulations.
+- Add simulations only when the user explicitly asks for vitals under load.
+
+## gRPC And WebSocket Endpoints
+
+Use gRPC and WebSocket endpoint definitions on Business and Enterprise plans when cross-platform tracking or protocol-specific workflows need these transports.
+
+Rules:
+
+- Keep protocol client creation in setup/init or the user's test harness when possible.
+- Use stable correlation fields or message metadata for tracking.
+- Return concise success/failure details and avoid logging full payloads with secrets or PI data.
+- Do not hand-roll protocol internals when the project already has generated gRPC clients or WebSocket helpers.
+
 ## Runtime Policies
 
 Use runtime policies when the user needs cross-cutting behavior around scenarios or steps:
@@ -111,6 +146,8 @@ Use tracking when a workflow starts in one system and completes in another:
 
 - HTTP to Kafka
 - HTTP to RabbitMQ
+- HTTP or event source to gRPC
+- WebSocket to HTTP or stream consumer
 - Kafka to Redis Streams
 - NATS to HTTP
 - SQS to downstream event

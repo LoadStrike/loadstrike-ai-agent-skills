@@ -22,6 +22,15 @@
 | Simulation | `LoadStrikeSimulation.Inject` | `LoadStrikeSimulation.Inject` | `LoadStrikeSimulation.inject` | `LoadStrikeSimulation.inject` | `LoadStrikeSimulation.inject` |
 | Portal reporting | `.WithPortalReporting()` | `.WithPortalReporting()` | `.withPortalReporting()` | `.with_portal_reporting()` | `.withPortalReporting()` |
 
+## Business/Enterprise Helper Names
+
+| Feature | C# | Go | Java | Python | TypeScript/JavaScript |
+| --- | --- | --- | --- | --- | --- |
+| Accessibility checks | `LoadStrikeAccessibility.CreateScenario` | `LoadStrikeAccessibility.CreateScenario` | `LoadStrikeAccessibility.createScenario` | `LoadStrikeAccessibility.create_scenario` | `LoadStrikeAccessibility.createScenario` |
+| Browser Web Vitals | `LoadStrikeBrowserWebVitals.CreateScenario` | `LoadStrikeBrowserWebVitals.CreateScenario` | `LoadStrikeBrowserWebVitals.createScenario` | `LoadStrikeBrowserWebVitals.create_scenario` | `LoadStrikeBrowserWebVitals.createScenario` |
+| gRPC endpoint model | `GrpcEndpointDefinition` | Protocol wrapper surface | `GrpcEndpointDefinition` | `GrpcEndpointDefinition` | `GrpcEndpointDefinition` |
+| WebSocket endpoint model | `WebSocketEndpointDefinition` | Protocol wrapper surface | `WebSocketEndpointDefinition` | `WebSocketEndpointDefinition` | `WebSocketEndpointDefinition` |
+
 ## Client Reuse
 
 | Language | Preferred shared client |

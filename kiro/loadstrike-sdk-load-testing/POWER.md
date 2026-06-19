@@ -1,8 +1,8 @@
 ---
 name: "loadstrike-sdk-load-testing"
 displayName: "LoadStrike SDK Load Testing"
-description: "Create LoadStrike load, performance, stress, UI, transaction, event-stream, portal reporting, reporting sink, traffic mix, cluster, and Autopilot tests in C#, Go, Java, Python, TypeScript, or JavaScript"
-keywords: ["loadstrike", "load testing", "performance testing", "stress testing", "traffic mix", "portal reporting", "transaction testing", "event streams", "sdk", "csharp", "go", "java", "python", "typescript", "javascript"]
+description: "Create LoadStrike load, performance, stress, UI, accessibility, browser Web Vitals, transaction, event-stream, gRPC, WebSocket, portal reporting, reporting sink, traffic mix, cluster, and Autopilot tests in C#, Go, Java, Python, TypeScript, or JavaScript"
+keywords: ["loadstrike", "load testing", "performance testing", "stress testing", "accessibility testing", "web vitals", "grpc", "websocket", "traffic mix", "portal reporting", "transaction testing", "event streams", "sdk", "csharp", "go", "java", "python", "typescript", "javascript"]
 author: "LoadStrike"
 ---
 
@@ -14,7 +14,7 @@ Use this Power when generating or reviewing LoadStrike SDK workloads in any supp
 
 1. Identify or ask for the SDK language.
 2. Identify the target workflow, load profile, duration, reporting needs, and thresholds.
-3. Decide whether the workload is API, UI, event-driven, transaction-correlated, existing-traffic observation, clustered, or Autopilot-generated.
+3. Decide whether the workload is API, UI, accessibility, browser Web Vitals, gRPC/WebSocket, event-driven, transaction-correlated, existing-traffic observation, clustered, or Autopilot-generated.
 4. Use placeholders for missing values. Do not invent secrets or runner keys.
 5. Apply the safety rules before writing code.
 
@@ -37,6 +37,8 @@ Use this Power when generating or reviewing LoadStrike SDK workloads in any supp
 - Traffic Mix: Business/Enterprise weighted distribution across scenarios.
 - Tracking: source/destination correlation for distributed transactions.
 - Reporting: local artifacts, portal reporting, or Business/Enterprise sinks.
+- Accessibility and browser Web Vitals: Business/Enterprise quality checks that run once unless the user adds simulations.
+- gRPC and WebSocket endpoints: Business/Enterprise protocol models for transaction tracking.
 
 ## Feature Selection
 
@@ -47,6 +49,9 @@ Use this Power when generating or reviewing LoadStrike SDK workloads in any supp
 - Online run history and comparison: portal reporting.
 - Local deliverables: HTML, CSV, TXT, Markdown report formats.
 - External observability: reporting sinks.
+- Accessibility gate: `LoadStrikeAccessibility`, no simulations unless load is requested.
+- Browser metric gate: `LoadStrikeBrowserWebVitals`, no simulations unless load is requested.
+- gRPC/WebSocket protocol workflow: the matching endpoint definition plus user-provided client callbacks.
 - Starter from trace artifacts: Trace-To-Test Autopilot, then readiness review.
 - Distributed load generation: cluster settings and NATS coordination.
 

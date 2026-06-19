@@ -15,6 +15,9 @@ Use these rules for LoadStrike tests in C#, Go, Java, Python, TypeScript, and Ja
 - Portal reporting for online run graphs and comparison.
 - Local report formats for HTML, CSV, TXT, Markdown.
 - Reporting sinks for Business/Enterprise external observability.
+- Accessibility checks for Business/Enterprise with `LoadStrikeAccessibility`, single-check by default.
+- Browser Web Vitals checks for Business/Enterprise with `LoadStrikeBrowserWebVitals`, single-measurement by default.
+- gRPC/WebSocket endpoint definitions for Business/Enterprise protocol tracking workflows.
 - Autopilot only after readiness checks and required bindings.
 
 ## Safety
