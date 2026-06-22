@@ -16,7 +16,7 @@ These rules are mandatory.
 
 ## Plan-Gated Features
 
-If a feature requires Business or Enterprise and the user's key is not entitled, tell the user to use an eligible runner key or plan. Do not propose technical workarounds.
+If a feature requires Pro or Enterprise and the user's key is not entitled, tell the user to use an eligible runner key or plan. Do not propose technical workarounds.
 
 ## Secrets
 

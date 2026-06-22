@@ -17,12 +17,12 @@ Apply this whenever generating LoadStrike performance, load, stress, UI, transac
 - Browser workflow: Playwright or Selenium inside steps.
 - Downstream business completion: cross-platform tracking.
 - Existing live flow: observation duration and consume endpoints, no load simulation.
-- Online run graphs/comparison: portal reporting.
+- Online run graphs/comparison: Enterprise portal reporting.
 - Local artifacts: HTML, CSV, TXT, Markdown reports.
-- External telemetry: Business/Enterprise reporting sinks.
-- Accessibility gate: Business/Enterprise `LoadStrikeAccessibility`, no load simulations unless explicitly requested.
-- Browser Web Vitals gate: Business/Enterprise `LoadStrikeBrowserWebVitals`, no load simulations unless explicitly requested.
-- gRPC/WebSocket workflow: Business/Enterprise endpoint definitions with user-provided client callbacks.
+- External telemetry: Enterprise reporting sinks.
+- Accessibility gate: Pro/Enterprise `LoadStrikeAccessibility`, no load simulations unless explicitly requested.
+- Browser Web Vitals gate: Pro/Enterprise `LoadStrikeBrowserWebVitals`, no load simulations unless explicitly requested.
+- gRPC/WebSocket workflow: Pro/Enterprise endpoint definitions with native options or user-provided client callbacks.
 - Starter from trace artifacts: Autopilot with readiness checks.
 
 ## Implementation Standards

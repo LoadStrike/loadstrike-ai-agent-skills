@@ -11,6 +11,6 @@ inclusion: always
 - Existing live flow observation: correlation window with consume endpoints and no load simulations.
 - Online run history/comparison: portal reporting.
 - Local artifacts: HTML, CSV, TXT, Markdown report formats.
-- External observability: Business/Enterprise reporting sinks.
+- External observability: Enterprise reporting sinks.
 - Distributed generation: cluster settings with explicit node roles and coordination.
 - Starter from traces: Trace-To-Test Autopilot with readiness checks and bindings.

@@ -11,7 +11,7 @@ Before returning generated LoadStrike code, verify:
 - Steps model measured operations inside a scenario.
 - Traffic Mix is used for weighted distribution across paths.
 - Existing-traffic observation has no load simulations.
-- Portal reporting is enabled only when requested.
+- Portal reporting is enabled only when requested and Enterprise-entitled.
 - Reporting interval is set only when realtime cadence matters.
 - Report formats are explicit when local artifacts matter.
 - Thresholds match user-provided acceptance criteria.

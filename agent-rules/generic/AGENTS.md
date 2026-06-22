@@ -27,13 +27,13 @@ Use Traffic Mix, not steps, when the user wants 600/300/100 rps out of 1000 rps.
 - UI path: Playwright/Selenium in steps, with conservative load.
 - Downstream event completion: cross-platform tracking.
 - Existing live traffic: observation window, no load simulations.
-- Online reporting and comparison: portal reporting.
+- Online reporting and comparison: Enterprise portal reporting.
 - Local reports: HTML, CSV, TXT, Markdown formats.
-- External observability: Business/Enterprise reporting sinks.
-- Accessibility check: Business/Enterprise `LoadStrikeAccessibility`, one check by default with no simulation.
-- Browser Web Vitals: Business/Enterprise `LoadStrikeBrowserWebVitals`, one measurement by default with no simulation.
-- gRPC/WebSocket workflows: Business/Enterprise protocol endpoint definitions with user-provided client callbacks.
-- Distributed execution: cluster settings and explicit node roles.
+- External observability: Enterprise reporting sinks.
+- Accessibility check: Pro/Enterprise `LoadStrikeAccessibility`, one check by default with no simulation.
+- Browser Web Vitals: Pro/Enterprise `LoadStrikeBrowserWebVitals`, one measurement by default with no simulation.
+- gRPC/WebSocket workflows: Pro/Enterprise protocol endpoint definitions with native options or user-provided client callbacks.
+- Distributed execution: Enterprise cluster settings and explicit node roles.
 - Trace starter: Autopilot readiness review before build/run.
 
 ## Implementation Rules

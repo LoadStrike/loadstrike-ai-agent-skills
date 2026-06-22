@@ -2,6 +2,12 @@
 
 Use this reference to select the correct LoadStrike feature before writing code.
 
+## Plan Gates
+
+- Free: basic HTTP scenarios, load simulations, thresholds, and local HTML/CSV/TXT/Markdown reports. Keep Free examples small because the plan has daily simulation-unit and scenario-code limits.
+- Pro: all Free capabilities without Free usage limits, plus event transports, tracking selectors, source-only reporting, grouped correlation, Redis correlation, Traffic Mix, accessibility checks, Browser Web Vitals, gRPC, WebSocket, and Trace-To-Test Autopilot.
+- Enterprise: all Pro capabilities, plus portal reporting, reporting sinks, custom reporting sinks, custom worker plugins, runtime policies, cluster/distributed execution, and advanced coordinator/agent controls.
+
 ## Scenarios And Steps
 
 Use a scenario for an independently scheduled workload path, such as `checkout`, `search`, `account-lookup`, or `ui-login`.
@@ -25,11 +31,11 @@ Do not use steps to distribute 1000 rps into 600/300/100. That is a Traffic Mix.
 
 ## Traffic Mix
 
-Use Traffic Mix on Business and Enterprise plans when one total load profile should be split across separate scenario lanes.
+Use Traffic Mix on Pro and Enterprise plans when one total load profile should be split across separate scenario lanes.
 
 Example: 1000 rps total with weights 60, 30, and 10 sends roughly 600 rps, 300 rps, and 100 rps across three scenarios. Weights do not have to add to 100, but percentages are easiest to read.
 
-Each lane remains a normal scenario with its own steps, thresholds, reports, portal data, and sink events.
+Each lane remains a normal scenario with its own steps, thresholds, and reports. Portal data and sink events require Enterprise.
 
 ## Thresholds
 
@@ -67,13 +73,13 @@ Register metrics in init/setup when the SDK supports it, then update them inside
 
 Local report formats: HTML, CSV, TXT, Markdown.
 
-Use portal reporting when the user wants online run history, graphs, and comparison between runs.
+Use portal reporting on Enterprise when the user wants online run history, graphs, and comparison between runs.
 
 Use reporting interval when realtime reporting frequency matters, for example `WithReportingInterval(TimeSpan.FromSeconds(5))`, `withReportingInterval(5)`, or the language equivalent.
 
 ## Reporting Sinks
 
-Business and Enterprise observability sinks include:
+Enterprise observability sinks include:
 
 - InfluxDB
 - TimescaleDB
@@ -81,12 +87,22 @@ Business and Enterprise observability sinks include:
 - Datadog
 - Splunk HEC
 - OpenTelemetry Collector
+- Prometheus remote write
+- Amazon CloudWatch
+- Dynatrace
+- Elasticsearch and OpenSearch
+- Kafka
+- StatsD and DogStatsD
+- New Relic
+- Netdata-compatible StatsD
+- JSONL file streaming
+- Generic webhooks
 
-Use sinks when the user wants LoadStrike realtime events and metrics in their own observability stack. Keep sink credentials in infra config or secrets.
+Use sinks on Enterprise when the user wants LoadStrike realtime events and metrics in their own observability stack. Keep sink credentials in infra config or secrets.
 
 ## Accessibility Testing
 
-Use `LoadStrikeAccessibility` on Business and Enterprise plans when the user wants a WCAG/axe/Lighthouse-style accessibility check in the same SDK language as their performance tests.
+Use `LoadStrikeAccessibility` on Pro and Enterprise plans when the user wants a WCAG/axe/Lighthouse-style accessibility check in the same SDK language as their performance tests.
 
 Default shape:
 
@@ -99,21 +115,24 @@ Good use cases include pre-release accessibility gates, smoke checks for importa
 
 ## Browser Web Vitals
 
-Use `LoadStrikeBrowserWebVitals` on Business and Enterprise plans when the user wants browser quality budgets for LCP, INP, CLS, FCP, or TTFB.
+Use `LoadStrikeBrowserWebVitals` on Pro and Enterprise plans when the user wants browser quality budgets for LCP, INP, CLS, FCP, or TTFB.
 
 Default shape:
 
 - Create one browser Web Vitals scenario with an absolute URL and metric budgets.
-- Measure through the user's browser tooling callback, such as Playwright plus browser performance APIs or Lighthouse-derived values.
+- Prefer the built-in Playwright or Selenium browser collector helpers for LCP, INP, CLS, FCP, and TTFB measurement.
+- Use a custom measured snapshot only when the user's harness already owns browser measurement or imports Lighthouse-derived values.
 - Run once by default with no warm-up or load simulations.
 - Add simulations only when the user explicitly asks for vitals under load.
 
 ## gRPC And WebSocket Endpoints
 
-Use gRPC and WebSocket endpoint definitions on Business and Enterprise plans when cross-platform tracking or protocol-specific workflows need these transports.
+Use gRPC and WebSocket endpoint definitions on Pro and Enterprise plans when cross-platform tracking or protocol-specific workflows need these transports.
 
 Rules:
 
+- Use native endpoint options when the SDK can own the gRPC or WebSocket call directly.
+- Use delegate callbacks when the project already has generated gRPC clients, service discovery, authentication, message codecs, or WebSocket helpers.
 - Keep protocol client creation in setup/init or the user's test harness when possible.
 - Use stable correlation fields or message metadata for tracking.
 - Return concise success/failure details and avoid logging full payloads with secrets or PI data.
@@ -180,11 +199,11 @@ Rules:
 
 ## Clustered Runs
 
-Use cluster settings when load generation must be distributed across machines. Use NATS coordination settings documented by the SDK. Keep node counts, cluster IDs, and target scenarios explicit.
+Use Enterprise cluster settings when load generation must be distributed across machines. Use NATS coordination settings documented by the SDK. Keep node counts, cluster IDs, and target scenarios explicit.
 
 ## Trace-To-Test Autopilot
 
-Use Autopilot on Business and Enterprise plans when the user has captured traces and wants a starter scenario.
+Use Autopilot on Pro and Enterprise plans when the user has captured traces and wants a starter scenario.
 
 Supported input types include HAR, OpenTelemetry trace JSON, browser recordings, and source/destination message pairs.
 

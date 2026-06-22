@@ -26,8 +26,8 @@ Implementation rules:
 - Use placeholders for missing secrets.
 - Return LoadStrike success/failure responses from steps.
 - Add thresholds only for measurable acceptance criteria.
-- Use Business/Enterprise accessibility and browser Web Vitals helpers as single checks by default; add simulations only when requested.
-- Use Business/Enterprise gRPC/WebSocket endpoint definitions for protocol tracking with user-provided client callbacks.
+- Use Pro/Enterprise accessibility and browser Web Vitals helpers as single checks by default; add simulations only when requested.
+- Use Pro/Enterprise gRPC/WebSocket endpoint definitions for protocol tracking with user-provided client callbacks.
 
 Strictly prohibited:
 

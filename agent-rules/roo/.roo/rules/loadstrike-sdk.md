@@ -16,7 +16,7 @@ Scenario = independent workload path. Step = measured operation. Simulation = lo
 
 ## Required Practices
 
-Reuse clients, close resources, use placeholders for missing secrets, keep runner keys in config/secrets, return LoadStrike response helpers, and add thresholds only from acceptance criteria. Use Business/Enterprise accessibility and browser Web Vitals helpers as single checks by default; add simulations only when the user asks for load.
+Reuse clients, close resources, use placeholders for missing secrets, keep runner keys in config/secrets, return LoadStrike response helpers, and add thresholds only from acceptance criteria. Use Pro/Enterprise accessibility and browser Web Vitals helpers as single checks by default; add simulations only when the user asks for load.
 
 ## Hard Stop
 

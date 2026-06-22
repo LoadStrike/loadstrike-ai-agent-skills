@@ -12,12 +12,12 @@ Use these rules for LoadStrike tests in C#, Go, Java, Python, TypeScript, and Ja
 - Traffic Mix for weighted shares of one total load.
 - Tracking for event-driven or downstream completion.
 - Existing-traffic observation for listen-only correlation windows.
-- Portal reporting for online run graphs and comparison.
+- Enterprise portal reporting for online run graphs and comparison.
 - Local report formats for HTML, CSV, TXT, Markdown.
-- Reporting sinks for Business/Enterprise external observability.
-- Accessibility checks for Business/Enterprise with `LoadStrikeAccessibility`, single-check by default.
-- Browser Web Vitals checks for Business/Enterprise with `LoadStrikeBrowserWebVitals`, single-measurement by default.
-- gRPC/WebSocket endpoint definitions for Business/Enterprise protocol tracking workflows.
+- Reporting sinks for Enterprise external observability.
+- Accessibility checks for Pro/Enterprise with `LoadStrikeAccessibility`, single-check by default.
+- Browser Web Vitals checks for Pro/Enterprise with `LoadStrikeBrowserWebVitals`, single-measurement by default.
+- gRPC/WebSocket endpoint definitions for Pro/Enterprise protocol tracking workflows, using native options or client callbacks as appropriate.
 - Autopilot only after readiness checks and required bindings.
 
 ## Safety

@@ -88,6 +88,12 @@ Every package in this repo enforces these rules:
 - Python: PyPI `LoadStrike`, import `loadstrike_sdk`, Python 3.9+
 - Go: module `loadstrike.com/sdk/go`, Go 1.24+
 
+## Current Plan Gates
+
+- Free: basic HTTP scenarios, simulations, thresholds, and local HTML/CSV/TXT/Markdown reports, with Free daily simulation-unit and scenario-code limits.
+- Pro: Free without Free usage limits, plus event transports, transaction tracking selectors, Traffic Mix, accessibility checks, Browser Web Vitals, gRPC, WebSocket, and Trace-To-Test Autopilot.
+- Enterprise: Pro plus portal reporting, reporting sinks, custom sinks, custom worker plugins, runtime policies, cluster/distributed execution, and advanced coordinator/agent controls.
+
 ## What Agents Should Be Able To Create
 
 - Basic API load tests
@@ -97,11 +103,11 @@ Every package in this repo enforces these rules:
 - Stress and soak tests
 - Weighted traffic mixes for business-path distributions
 - Multi-step scenarios with thresholds and custom metrics
-- Portal reporting and local HTML/CSV/TXT/Markdown reports
-- Business or Enterprise reporting sinks
+- Enterprise portal reporting and local HTML/CSV/TXT/Markdown reports
+- Enterprise reporting sinks
 - Cross-platform transaction correlation across HTTP, gRPC, WebSocket, and event systems
 - Existing-traffic observation with correlation windows
-- Clustered and distributed runs
+- Enterprise clustered and distributed runs
 - Trace-To-Test Autopilot starter generation when the user has an eligible plan and a valid runner key
 
 ## Validation

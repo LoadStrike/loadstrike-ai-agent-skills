@@ -309,9 +309,9 @@ Use this shape when the user wants quality gates without generated load. Add sim
 ```text
 Create a LoadStrikeAccessibility or LoadStrikeBrowserWebVitals scenario.
 Set the absolute URL and budgets.
-Run the user's checker or browser measurement callback once.
+Run the user's checker callback once, or use the built-in Playwright/Selenium Web Vitals collector once.
 Return violation details or metric values.
-Register the scenario with a valid Business/Enterprise runner key.
+Register the scenario with a valid Pro/Enterprise runner key.
 Do not attach load simulations unless the user asks for accessibility or vitals under load.
 ```
 

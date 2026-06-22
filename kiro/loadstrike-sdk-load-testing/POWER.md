@@ -34,11 +34,11 @@ Use this Power when generating or reviewing LoadStrike SDK workloads in any supp
 - Step: measured operation inside a scenario.
 - Simulation: load pattern.
 - Runner: registered scenario or traffic mix execution with a valid runner key.
-- Traffic Mix: Business/Enterprise weighted distribution across scenarios.
+- Traffic Mix: Pro/Enterprise weighted distribution across scenarios.
 - Tracking: source/destination correlation for distributed transactions.
-- Reporting: local artifacts, portal reporting, or Business/Enterprise sinks.
-- Accessibility and browser Web Vitals: Business/Enterprise quality checks that run once unless the user adds simulations.
-- gRPC and WebSocket endpoints: Business/Enterprise protocol models for transaction tracking.
+- Reporting: local artifacts, Enterprise portal reporting, or Enterprise sinks.
+- Accessibility and browser Web Vitals: Pro/Enterprise quality checks that run once unless the user adds simulations.
+- gRPC and WebSocket endpoints: Pro/Enterprise protocol models for transaction tracking.
 
 ## Feature Selection
 
@@ -46,14 +46,14 @@ Use this Power when generating or reviewing LoadStrike SDK workloads in any supp
 - Several business paths under one shared total load: Traffic Mix.
 - Downstream event completion: cross-platform tracking.
 - Live traffic observation: existing-traffic correlation window, with no load simulation.
-- Online run history and comparison: portal reporting.
+- Online run history and comparison: Enterprise portal reporting.
 - Local deliverables: HTML, CSV, TXT, Markdown report formats.
 - External observability: reporting sinks.
 - Accessibility gate: `LoadStrikeAccessibility`, no simulations unless load is requested.
 - Browser metric gate: `LoadStrikeBrowserWebVitals`, no simulations unless load is requested.
-- gRPC/WebSocket protocol workflow: the matching endpoint definition plus user-provided client callbacks.
+- gRPC/WebSocket protocol workflow: the matching endpoint definition with native options when the SDK can own the call, or user-provided client callbacks when generated clients, authentication, service discovery, or message codecs already exist.
 - Starter from trace artifacts: Trace-To-Test Autopilot, then readiness review.
-- Distributed load generation: cluster settings and NATS coordination.
+- Distributed load generation: Enterprise cluster settings and NATS coordination.
 
 ## Coding Rules
 

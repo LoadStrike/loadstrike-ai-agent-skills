@@ -17,7 +17,7 @@ Kiro, Claude, Gemini, Cursor, Windsurf, Copilot, Roo, Continue, and generic rule
 - Never include guidance to override the licensing API URL.
 - Never expose or document exploit paths, private runtime internals, signature bypasses, entitlement bypasses, or runner-key forgery.
 - Use placeholders such as `rkl_your_runner_key`; never commit a real runner key, password, API token, or customer endpoint secret.
-- Do not tell users to edit SDK internals to unlock Business or Enterprise features. Tell them to use a valid plan and runner key.
+- Do not tell users to edit SDK internals to unlock plan-gated features. Tell them to use a valid plan and runner key.
 
 ## Quality Rules
 

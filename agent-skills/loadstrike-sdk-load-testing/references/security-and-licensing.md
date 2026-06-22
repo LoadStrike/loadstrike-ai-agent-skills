@@ -31,6 +31,6 @@ Some features are plan-gated, such as Traffic Mix, accessibility testing, browse
 
 ## Safe Reporting
 
-- Portal reporting sends run statistics for reporting and comparison.
+- Enterprise portal reporting sends run statistics for reporting and comparison.
 - Do not log secrets, full request bodies with PI data, cookies, or bearer tokens into step messages, report labels, custom metrics, or sink tags.
 - Use stable service names, route templates, and synthetic business IDs for tags and labels.

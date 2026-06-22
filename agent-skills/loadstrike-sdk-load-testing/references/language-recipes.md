@@ -22,12 +22,14 @@
 | Simulation | `LoadStrikeSimulation.Inject` | `LoadStrikeSimulation.Inject` | `LoadStrikeSimulation.inject` | `LoadStrikeSimulation.inject` | `LoadStrikeSimulation.inject` |
 | Portal reporting | `.WithPortalReporting()` | `.WithPortalReporting()` | `.withPortalReporting()` | `.with_portal_reporting()` | `.withPortalReporting()` |
 
-## Business/Enterprise Helper Names
+## Pro/Enterprise Helper Names
 
 | Feature | C# | Go | Java | Python | TypeScript/JavaScript |
 | --- | --- | --- | --- | --- | --- |
 | Accessibility checks | `LoadStrikeAccessibility.CreateScenario` | `LoadStrikeAccessibility.CreateScenario` | `LoadStrikeAccessibility.createScenario` | `LoadStrikeAccessibility.create_scenario` | `LoadStrikeAccessibility.createScenario` |
 | Browser Web Vitals | `LoadStrikeBrowserWebVitals.CreateScenario` | `LoadStrikeBrowserWebVitals.CreateScenario` | `LoadStrikeBrowserWebVitals.createScenario` | `LoadStrikeBrowserWebVitals.create_scenario` | `LoadStrikeBrowserWebVitals.createScenario` |
+| Playwright Web Vitals collector | `LoadStrikeBrowserWebVitalsCollector.FromPlaywrightPageAsync` | `LoadStrikeBrowserWebVitals.FromPlaywrightPageAsync` | `LoadStrikeBrowserWebVitals.Collector.FromPlaywrightPageAsync` | `LoadStrikeBrowserWebVitalsCollector.from_playwright_page_async` | `LoadStrikeBrowserWebVitalsCollector.fromPlaywrightPageAsync` |
+| Selenium Web Vitals collector | `LoadStrikeBrowserWebVitalsCollector.FromSeleniumDriver` | `LoadStrikeBrowserWebVitals.FromSeleniumDriver` | `LoadStrikeBrowserWebVitals.Collector.FromSeleniumDriver` | `LoadStrikeBrowserWebVitalsCollector.from_selenium_driver` | `LoadStrikeBrowserWebVitalsCollector.fromSeleniumDriver` |
 | gRPC endpoint model | `GrpcEndpointDefinition` | Protocol wrapper surface | `GrpcEndpointDefinition` | `GrpcEndpointDefinition` | `GrpcEndpointDefinition` |
 | WebSocket endpoint model | `WebSocketEndpointDefinition` | Protocol wrapper surface | `WebSocketEndpointDefinition` | `WebSocketEndpointDefinition` | `WebSocketEndpointDefinition` |
 

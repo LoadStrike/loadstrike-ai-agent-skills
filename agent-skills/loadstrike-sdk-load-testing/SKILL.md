@@ -20,7 +20,7 @@ Create LoadStrike tests in the user's chosen language and keep the model correct
 3. Use placeholders for missing secrets: `rkl_your_runner_key`, `https://api.example.com`, `ORDERS_AUTH_TOKEN`. Do not invent credentials.
 4. Reuse expensive clients under load: .NET `HttpClient`, Java `HttpClient`, Python `requests.Session`, Node `undici.Agent`, Go `http.Client`, broker clients, browser instances, and database clients. Dispose or close them in cleanup.
 5. Return `LoadStrikeResponse.Ok(...)` or `LoadStrikeResponse.Fail(...)` from steps. Let LoadStrike measure latency unless the user explicitly supplies external latency.
-6. Add `WithPortalReporting`, `withPortalReporting`, or `with_portal_reporting` only when the user wants online portal reporting and run graphs.
+6. Add `WithPortalReporting`, `withPortalReporting`, or `with_portal_reporting` only when the user wants Enterprise portal reporting and run graphs.
 7. Add thresholds only when there is a measurable acceptance criterion: error rate, p95 latency, request count, duration, or custom metric.
 
 ## Modeling Rules
@@ -30,10 +30,10 @@ Create LoadStrike tests in the user's chosen language and keep the model correct
 - Use Traffic Mix when one total load profile must be distributed by ratio, such as 600/300/100 out of 1000 rps.
 - Use cross-platform tracking when the success signal is a downstream event, queue message, stream item, browser outcome, or later service result.
 - Use existing-traffic observation when LoadStrike should listen to traffic that is already being produced; do not attach load simulations to that mode.
-- Use the accessibility helper for a Business/Enterprise single-page or journey accessibility check. It runs as one check by default; add simulations only when the user explicitly wants accessibility behavior under load.
-- Use the browser Web Vitals helper for a Business/Enterprise browser measurement run with LCP, INP, CLS, FCP, and TTFB budgets. It also runs once by default unless the user adds load.
-- Use gRPC or WebSocket endpoint definitions for Business/Enterprise transaction tracking when the system under test uses those protocols. The user supplies the client callback; LoadStrike handles the scenario/reporting model.
-- Use reporting sinks for Business or Enterprise observability exports only when the user asks for external telemetry.
+- Use the accessibility helper for a Pro/Enterprise single-page or journey accessibility check. It runs as one check by default; add simulations only when the user explicitly wants accessibility behavior under load.
+- Use the browser Web Vitals helper for a Pro/Enterprise browser measurement run with LCP, INP, CLS, FCP, and TTFB budgets. It also runs once by default unless the user adds load.
+- Use gRPC or WebSocket endpoint definitions for Pro/Enterprise transaction tracking when the system under test uses those protocols. Prefer native endpoint options when the SDK can own the call, or use client callbacks when the project already has generated clients, authentication, service discovery, or message codecs. LoadStrike handles the scenario/reporting model.
+- Use reporting sinks for Enterprise observability exports only when the user asks for external telemetry.
 - Use Autopilot only as a starter generator. Check readiness and required bindings before building/running the generated scenario.
 
 ## Safety Guardrails
@@ -52,9 +52,9 @@ Create LoadStrike tests in the user's chosen language and keep the model correct
 | Multiple independent paths under one shared total load | `LoadStrikeTrafficMix` and `LoadStrikeScenarioShare` |
 | End-to-end workflow across API and events | Cross-platform tracking |
 | Observe live production-like traffic | Existing-traffic correlation window |
-| Online run history and graphs | Portal reporting |
+| Online run history and graphs | Enterprise portal reporting |
 | Local artifacts | HTML, CSV, TXT, Markdown report formats |
-| External observability | Reporting sinks |
+| External observability | Reporting sinks, including observability backends, databases, message streams, JSONL, and webhooks |
 | Reusable setup/cleanup | Scenario init and clean hooks |
 | Acceptance gates | Thresholds |
 | Runtime business counters | Custom metrics |
