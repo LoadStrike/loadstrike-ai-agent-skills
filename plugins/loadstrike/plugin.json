@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "loadstrike",
+  "version": "1.0.0",
+  "description": "Draft and review LoadStrike tests, analyze reports and prepare CI checks.",
+  "author": {
+    "name": "LoadStrike",
+    "url": "https://loadstrike.com"
+  },
+  "homepage": "https://loadstrike.com/docs/getting-started/loadstrike-ai-agent-skills",
+  "repository": "https://github.com/LoadStrike/loadstrike-ai-agent-skills",
+  "keywords": [
+    "load-testing",
+    "performance",
+    "transactions",
+    "ci"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "LoadStrike",
+        "shortDescription": "Build and review load tests",
+        "longDescription": "Design LoadStrike tests for C#, Go, Java, Python, TypeScript and JavaScript. Review traffic models, distinguish accepted requests from completed transactions, compare local reports and prepare protected CI jobs. Workloads require a valid runner key and the applicable plan. This plugin includes guidance only. It has no built-in access to your portal or runner.",
+        "developerName": "LoadStrike",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://loadstrike.com",
+        "supportURL": "https://loadstrike.com/contact",
+        "privacyPolicyURL": "https://loadstrike.com/website-privacy",
+        "termsOfServiceURL": "https://loadstrike.com/license-agreement",
+        "defaultPrompt": [
+          "Draft a LoadStrike smoke test for this project without running it.",
+          "Review my checkout workload for missing transaction completion checks.",
+          "Compare these local LoadStrike reports and explain the change in p95 latency."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

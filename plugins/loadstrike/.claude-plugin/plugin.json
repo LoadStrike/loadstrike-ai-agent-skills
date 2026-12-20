@@ -1,0 +1,22 @@
+{
+  "name": "loadstrike",
+  "version": "1.0.0",
+  "description": "Draft and review LoadStrike tests, analyze reports and prepare CI checks.",
+  "author": {
+    "name": "LoadStrike",
+    "url": "https://loadstrike.com"
+  },
+  "homepage": "https://loadstrike.com/docs/getting-started/loadstrike-ai-agent-skills",
+  "repository": "https://github.com/LoadStrike/loadstrike-ai-agent-skills",
+  "keywords": [
+    "load-testing",
+    "performance",
+    "transactions",
+    "ci"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://loadstrike.com/docs/getting-started/loadstrike-ai-agent-skills",
+  "supportUrl": "https://loadstrike.com/contact",
+  "privacyPolicyUrl": "https://loadstrike.com/website-privacy",
+  "termsOfServiceUrl": "https://loadstrike.com/license-agreement"
+}

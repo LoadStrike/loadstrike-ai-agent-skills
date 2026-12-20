@@ -1,175 +1,96 @@
-# Examples
+# HTTP smoke tests
 
-Use these as shape references. Adapt to the user's test framework and project conventions.
+These standalone entry points offer one scenario start per second for ten seconds, with no warm-up or automatic redirects. Use the project's public SDK package from [language recipes](language-recipes.md). The Python sample also uses Requests. A 2xx response measures acceptance here. Check the actual business outcome separately for asynchronous operations.
 
-## C# API Load Test
+Only execute after approval for that target and profile. Set `LOADSTRIKE_TARGET_URL` to the full authorized HTTP or HTTPS health endpoint, without credentials. Supply a valid `LOADSTRIKE_RUNNER_KEY` through the normal secret store. Free plan minimum usage per run still applies. Reports stay local. These examples do not make pass/fail decisions for CI. See [CI](workflows.md#ci) for result handling.
+
+## C# console application
 
 ```csharp
+using System;
+using System.Net.Http;
 using LoadStrike;
 
-var runnerKey = Environment.GetEnvironmentVariable("LOADSTRIKE_RUNNER_KEY")
-    ?? throw new InvalidOperationException("LOADSTRIKE_RUNNER_KEY is required.");
+var key = Environment.GetEnvironmentVariable("LOADSTRIKE_RUNNER_KEY")
+    ?? throw new InvalidOperationException("Set LOADSTRIKE_RUNNER_KEY.");
+var url = new Uri(Environment.GetEnvironmentVariable("LOADSTRIKE_TARGET_URL")
+    ?? throw new InvalidOperationException("Set LOADSTRIKE_TARGET_URL."));
+using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
+    { Timeout = TimeSpan.FromSeconds(5) };
 
-using var httpClient = new HttpClient
+var scenario = LoadStrikeScenario.Create("health", async context =>
 {
-    BaseAddress = new Uri("https://api.example.com"),
-    Timeout = TimeSpan.FromSeconds(15)
-};
-
-var scenario = LoadStrikeScenario.Create("read-order", async context =>
-{
-    var step = await LoadStrikeStep.Run<string>("GET /orders/{id}", context, async () =>
+    var step = await LoadStrikeStep.Run<string>("GET health", context, async () =>
     {
-        using var response = await httpClient.GetAsync($"/orders/{context.InvocationNumber}");
+        using var response = await client.GetAsync(url);
+        var status = ((int)response.StatusCode).ToString();
         return response.IsSuccessStatusCode
-            ? LoadStrikeResponse.Ok<string>(statusCode: ((int)response.StatusCode).ToString())
-            : LoadStrikeResponse.Fail<string>(statusCode: ((int)response.StatusCode).ToString());
+            ? LoadStrikeResponse.Ok<string>(statusCode: status)
+            : LoadStrikeResponse.Fail<string>(statusCode: status);
     });
-
     return step.AsReply();
 })
-.WithLoadSimulations(LoadStrikeSimulation.Inject(30, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(60)));
+.WithoutWarmUp()
+.WithLoadSimulations(LoadStrikeSimulation.Inject(1, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(10)));
 
-var result = LoadStrikeRunner.RegisterScenarios(scenario)
-    .WithRunnerKey(runnerKey)
-    .WithPortalReporting()
-    .WithReportingInterval(TimeSpan.FromSeconds(5))
+LoadStrikeRunner.RegisterScenarios(scenario)
+    .UseLoadEngineV2()
+    .WithRunnerKey(key)
     .Run();
 ```
 
-## TypeScript API Load Test
+## Go
 
-```ts
-import { Agent } from "undici";
-import {
-  LoadStrikeResponse,
-  LoadStrikeRunner,
-  LoadStrikeScenario,
-  LoadStrikeSimulation,
-  LoadStrikeStep,
-} from "@loadstrike/loadstrike-sdk";
+```go
+package main
 
-const runnerKey = process.env.LOADSTRIKE_RUNNER_KEY;
-if (!runnerKey) throw new Error("LOADSTRIKE_RUNNER_KEY is required.");
+import (
+    "io"
+    "net/http"
+    "os"
+    "strconv"
+    "time"
 
-const agent = new Agent({ connections: 200 });
-
-try {
-  const scenario = LoadStrikeScenario
-    .create("read-order", async (context) =>
-      LoadStrikeStep.run("GET /orders/{id}", context, async () => {
-        const response = await fetch(`https://api.example.com/orders/${context.invocationNumber}`, {
-          dispatcher: agent,
-        } as any);
-
-        return response.ok
-          ? LoadStrikeResponse.ok(String(response.status))
-          : LoadStrikeResponse.fail(String(response.status));
-      }))
-    .withLoadSimulations(LoadStrikeSimulation.inject(30, 1, 60));
-
-  await LoadStrikeRunner
-    .registerScenarios(scenario)
-    .withRunnerKey(runnerKey)
-    .withPortalReporting()
-    .withReportingInterval(5)
-    .run();
-} finally {
-  await agent.close();
-}
-```
-
-## JavaScript API Load Test
-
-```js
-import { Agent } from "undici";
-import {
-  LoadStrikeResponse,
-  LoadStrikeRunner,
-  LoadStrikeScenario,
-  LoadStrikeSimulation,
-  LoadStrikeStep,
-} from "@loadstrike/loadstrike-sdk";
-
-const runnerKey = process.env.LOADSTRIKE_RUNNER_KEY;
-if (!runnerKey) throw new Error("LOADSTRIKE_RUNNER_KEY is required.");
-
-const agent = new Agent({ connections: 200 });
-
-try {
-  const scenario = LoadStrikeScenario
-    .create("read-order", async (context) =>
-      LoadStrikeStep.run("GET /orders/{id}", context, async () => {
-        const response = await fetch(`https://api.example.com/orders/${context.invocationNumber}`, {
-          dispatcher: agent,
-        });
-        return response.ok
-          ? LoadStrikeResponse.ok(String(response.status))
-          : LoadStrikeResponse.fail(String(response.status));
-      }))
-    .withLoadSimulations(LoadStrikeSimulation.inject(30, 1, 60));
-
-  await LoadStrikeRunner
-    .registerScenarios(scenario)
-    .withRunnerKey(runnerKey)
-    .withPortalReporting()
-    .withReportingInterval(5)
-    .run();
-} finally {
-  await agent.close();
-}
-```
-
-## Python API Load Test
-
-```python
-import os
-import requests
-
-from loadstrike_sdk import (
-    LoadStrikeResponse,
-    LoadStrikeRunner,
-    LoadStrikeScenario,
-    LoadStrikeSimulation,
-    LoadStrikeStep,
+    loadstrike "loadstrike.com/sdk/go"
 )
 
-runner_key = os.environ["LOADSTRIKE_RUNNER_KEY"]
-session = requests.Session()
-session.headers.update({"Accept": "application/json"})
+func main() {
+    key, url := os.Getenv("LOADSTRIKE_RUNNER_KEY"), os.Getenv("LOADSTRIKE_TARGET_URL")
+    if key == "" || url == "" {
+        panic("Set LOADSTRIKE_RUNNER_KEY and LOADSTRIKE_TARGET_URL.")
+    }
+    client := &http.Client{
+        Timeout: 5 * time.Second,
+        CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+    }
+    defer client.CloseIdleConnections()
 
-def run_order(context):
-    def step_body():
-        response = session.get(
-            f"https://api.example.com/orders/{context.invocation_number}",
-            timeout=15,
-        )
-        return (
-            LoadStrikeResponse.ok(str(response.status_code))
-            if response.ok
-            else LoadStrikeResponse.fail(str(response.status_code))
-        )
-
-    return LoadStrikeStep.run("GET /orders/{id}", context, step_body).as_reply()
-
-try:
-    scenario = (
-        LoadStrikeScenario.create("read-order", run_order)
-        .with_load_simulations(LoadStrikeSimulation.inject(30, 1, 60))
+    scenario := loadstrike.CreateScenario("health", func(ctx loadstrike.LoadStrikeScenarioContext) loadstrike.LoadStrikeReply {
+        return loadstrike.LoadStrikeStep.Run("GET health", ctx, func(loadstrike.LoadStrikeScenarioContext) loadstrike.LoadStrikeReply {
+            response, err := client.Get(url)
+            if err != nil {
+                return loadstrike.LoadStrikeResponse.Fail("request_error")
+            }
+            defer response.Body.Close()
+            if _, err := io.Copy(io.Discard, response.Body); err != nil {
+                return loadstrike.LoadStrikeResponse.Fail("read_error")
+            }
+            status := strconv.Itoa(response.StatusCode)
+            if response.StatusCode >= 200 && response.StatusCode < 300 {
+                return loadstrike.LoadStrikeResponse.Ok(status)
+            }
+            return loadstrike.LoadStrikeResponse.Fail(status)
+        })
+    }).WithoutWarmUp().WithLoadSimulations(
+        loadstrike.LoadStrikeSimulation.Inject(1, loadstrike.DurationFromSeconds(1), loadstrike.DurationFromSeconds(10)),
     )
-
-    result = (
-        LoadStrikeRunner.register_scenarios(scenario)
-        .with_runner_key(runner_key)
-        .with_portal_reporting()
-        .with_reporting_interval(5)
-        .run()
-    )
-finally:
-    session.close()
+    loadstrike.RegisterScenarios(scenario).UseLoadEngineV2().WithRunnerKey(key).Run()
+}
 ```
 
-## Java API Load Test
+## Java
+
+Save as `HealthTest.java`.
 
 ```java
 import com.loadstrike.runtime.LoadStrikeRuntime.LoadStrikeResponse;
@@ -177,160 +98,134 @@ import com.loadstrike.runtime.LoadStrikeRuntime.LoadStrikeRunner;
 import com.loadstrike.runtime.LoadStrikeRuntime.LoadStrikeScenario;
 import com.loadstrike.runtime.LoadStrikeRuntime.LoadStrikeSimulation;
 import com.loadstrike.runtime.LoadStrikeRuntime.LoadStrikeStep;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 
-var runnerKey = System.getenv("LOADSTRIKE_RUNNER_KEY");
-if (runnerKey == null || runnerKey.isBlank()) {
-  throw new IllegalStateException("LOADSTRIKE_RUNNER_KEY is required.");
+public class HealthTest {
+    public static void main(String[] args) {
+        var key = System.getenv("LOADSTRIKE_RUNNER_KEY");
+        var url = System.getenv("LOADSTRIKE_TARGET_URL");
+        if (key == null || key.isBlank() || url == null || url.isBlank()) {
+            throw new IllegalStateException("Set LOADSTRIKE_RUNNER_KEY and LOADSTRIKE_TARGET_URL.");
+        }
+        var client = HttpClient.newHttpClient();
+        var request = HttpRequest.newBuilder(URI.create(url))
+            .timeout(Duration.ofSeconds(5)).GET().build();
+
+        var scenario = LoadStrikeScenario.create("health", context ->
+            LoadStrikeStep.run("GET health", context, () -> {
+                try {
+                    int code = client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
+                    return code >= 200 && code < 300
+                        ? LoadStrikeResponse.ok(String.valueOf(code))
+                        : LoadStrikeResponse.fail(String.valueOf(code));
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    return LoadStrikeResponse.fail("interrupted");
+                } catch (IOException ex) {
+                    return LoadStrikeResponse.fail("request_error");
+                }
+            }))
+            .withoutWarmUp()
+            .withLoadSimulations(LoadStrikeSimulation.inject(1, 1d, 10d));
+
+        LoadStrikeRunner.registerScenarios(scenario)
+            .useLoadEngineV2()
+            .withRunnerKey(key)
+            .run();
+    }
 }
-
-var httpClient = HttpClient.newHttpClient();
-
-var scenario = LoadStrikeScenario
-    .create("read-order", context -> LoadStrikeStep.run(
-        "GET /orders/{id}",
-        context,
-        () -> {
-          try {
-            var request = HttpRequest.newBuilder()
-                .uri(URI.create("https://api.example.com/orders/" + context.invocationNumber))
-                .GET()
-                .build();
-            var response = httpClient.send(request, HttpResponse.BodyHandlers.discarding());
-            return response.statusCode() < 400
-                ? LoadStrikeResponse.ok(String.valueOf(response.statusCode()))
-                : LoadStrikeResponse.fail(String.valueOf(response.statusCode()));
-          } catch (Exception ex) {
-            return LoadStrikeResponse.fail("EXCEPTION", ex.getMessage());
-          }
-        }))
-    .withLoadSimulations(LoadStrikeSimulation.inject(30, 1d, 60d));
-
-var result = LoadStrikeRunner
-    .registerScenarios(scenario)
-    .withRunnerKey(runnerKey)
-    .withPortalReporting()
-    .withReportingInterval(5d)
-    .run();
 ```
 
-## Go API Load Test
+## Python
 
-```go
-package main
-
-import (
-	"net/http"
-	"os"
-	"strconv"
-	"time"
-
-	loadstrike "loadstrike.com/sdk/go"
+```python
+import os
+import requests
+from loadstrike_sdk import (
+    LoadStrikeResponse, LoadStrikeRunner, LoadStrikeScenario,
+    LoadStrikeSimulation, LoadStrikeStep,
 )
 
-func main() {
-	runnerKey := os.Getenv("LOADSTRIKE_RUNNER_KEY")
-	if runnerKey == "" {
-		panic("LOADSTRIKE_RUNNER_KEY is required")
-	}
 
-	client := &http.Client{Timeout: 15 * time.Second}
+def main():
+    key = os.environ["LOADSTRIKE_RUNNER_KEY"]
+    url = os.environ["LOADSTRIKE_TARGET_URL"]
+    with requests.Session() as client:
+        def check():
+            try:
+                with client.get(url, timeout=5, allow_redirects=False) as response:
+                    status = str(response.status_code)
+                    if 200 <= response.status_code < 300:
+                        return LoadStrikeResponse.ok(status_code=status)
+                    return LoadStrikeResponse.fail(status_code=status)
+            except requests.RequestException:
+                return LoadStrikeResponse.fail(status_code="request_error")
 
-	scenario := loadstrike.CreateScenario("read-order", func(ctx loadstrike.LoadStrikeScenarioContext) loadstrike.LoadStrikeReply {
-		return loadstrike.LoadStrikeStep.Run("GET /orders/{id}", ctx, func(loadstrike.LoadStrikeScenarioContext) loadstrike.LoadStrikeReply {
-			request, _ := http.NewRequest(http.MethodGet, "https://api.example.com/orders/"+strconv.Itoa(ctx.InvocationNumber()), nil)
-			response, err := client.Do(request)
-			if err != nil {
-				return loadstrike.LoadStrikeResponse.Fail("EXCEPTION")
-			}
-			defer response.Body.Close()
-			if response.StatusCode < 400 {
-				return loadstrike.LoadStrikeResponse.Ok(strconv.Itoa(response.StatusCode))
-			}
-			return loadstrike.LoadStrikeResponse.Fail(strconv.Itoa(response.StatusCode))
-		})
-	}).WithLoadSimulations(
-		loadstrike.LoadStrikeSimulation.Inject(30, loadstrike.DurationFromSeconds(1), loadstrike.DurationFromSeconds(60)),
-	)
+        def health(context):
+            return LoadStrikeStep.run("GET health", context, check).as_reply()
 
-	loadstrike.Create().
-		AddScenario(scenario).
-		WithRunnerKey(runnerKey).
-		WithPortalReporting().
-		WithReportingInterval(loadstrike.DurationFromSeconds(5)).
-		Run()
-}
+        scenario = (
+            LoadStrikeScenario.create("health", health)
+            .without_warm_up()
+            .with_load_simulations(LoadStrikeSimulation.inject(1, 1, 10))
+        )
+        return (
+            LoadStrikeRunner.register_scenarios(scenario)
+            .use_load_engine_v2()
+            .with_runner_key(key)
+            .run()
+        )
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## Traffic Mix
+## TypeScript and JavaScript
 
-Use this when one total profile owns several scenario lanes.
+The same ES module works as a TypeScript `.mts` entry point with Node types or as JavaScript `.mjs`. Node's built-in `fetch` reuses connections.
 
 ```ts
-const checkout = LoadStrikeScenario.create("checkout", async () => LoadStrikeResponse.ok("200"));
-const search = LoadStrikeScenario.create("search", async () => LoadStrikeResponse.ok("200"));
-const account = LoadStrikeScenario.create("account-lookup", async () => LoadStrikeResponse.ok("200"));
+import {
+  LoadStrikeResponse, LoadStrikeRunner, LoadStrikeScenario,
+  LoadStrikeSimulation, LoadStrikeStep,
+} from "@loadstrike/loadstrike-sdk";
 
-const mix = LoadStrikeTrafficMix
-  .create("commerce-mix")
-  .withTotalLoad(LoadStrikeSimulation.inject(1000, 1, 60))
-  .withScenarioMix(
-    LoadStrikeScenarioShare.create(checkout, 60),
-    LoadStrikeScenarioShare.create(search, 30),
-    LoadStrikeScenarioShare.create(account, 10),
-  );
+const key = process.env.LOADSTRIKE_RUNNER_KEY;
+const target = process.env.LOADSTRIKE_TARGET_URL;
+if (!key || !target) throw new Error("Set LOADSTRIKE_RUNNER_KEY and LOADSTRIKE_TARGET_URL.");
+const url = new URL(target);
 
-await LoadStrikeRunner
-  .registerTrafficMix(mix)
-  .withRunnerKey(process.env.LOADSTRIKE_RUNNER_KEY!)
-  .withPortalReporting()
+const scenario = LoadStrikeScenario.create("health", async context => {
+  return LoadStrikeStep.run("GET health", context, async () => {
+    try {
+      const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(5000) });
+      await response.arrayBuffer();
+      return response.ok
+        ? LoadStrikeResponse.ok(String(response.status))
+        : LoadStrikeResponse.fail(String(response.status));
+    } catch {
+      return LoadStrikeResponse.fail("request_error");
+    }
+  });
+})
+  .withoutWarmUp()
+  .withLoadSimulations(LoadStrikeSimulation.inject(1, 1, 10));
+
+await LoadStrikeRunner.registerScenarios(scenario)
+  .useLoadEngineV2()
+  .withRunnerKey(key)
   .run();
 ```
 
-## Existing Traffic Observation
+## Other requests
 
-Use this when traffic already exists and LoadStrike should correlate source and destination observations for a window.
-
-```text
-Create consume source endpoint + consume destination endpoint.
-Set the same tracking selector on both sides.
-Set run mode to CorrelateExistingTraffic.
-Set ForDuration to the observation window.
-Do not add load simulations.
-```
-
-## Accessibility And Web Vitals Pattern
-
-Use this shape when the user wants quality gates without generated load. Add simulations only when they explicitly ask for load.
-
-```text
-Create a LoadStrikeAccessibility or LoadStrikeBrowserWebVitals scenario.
-Set the absolute URL and budgets.
-Run the user's checker callback once, or use the built-in Playwright/Selenium Web Vitals collector once.
-Return violation details or metric values.
-Register the scenario with a valid Pro/Enterprise runner key.
-Do not attach load simulations unless the user asks for accessibility or vitals under load.
-```
-
-## gRPC And WebSocket Endpoint Pattern
-
-```text
-Use GrpcEndpointDefinition or WebSocketEndpointDefinition for protocol tracking workflows.
-Reuse generated gRPC clients or project WebSocket helpers.
-Bind stable metadata/message fields for correlation.
-Keep payloads redacted in names, messages, reports, and tags.
-```
-
-## UI Load Test Pattern
-
-```text
-Launch browser in scenario setup when possible.
-For each step, create isolated context/page or reset state.
-Navigate, perform the user action, assert the visible completion condition.
-Return LoadStrikeResponse.ok or fail.
-Close page/context after iteration and browser in cleanup.
-Use conservative load unless the user has browser-grid capacity.
-```
+- **Traffic Mix**. For a Pro or Enterprise workload split 60/30/10 across checkout, search and account lookup, register three scenarios with shares under one total profile. Avoid assigning the total rate to every lane.
+- **HTTP to Kafka**. For an HTTP 202 response followed by a Kafka confirmation, match the same order ID on both sides. Measure acceptance and completion separately and report missing and duplicate events. For existing traffic observe both consume endpoints without adding simulations.
+- **Browser checks**. Use a single accessibility or Web Vitals check by default. Add simulations only when explicitly requested and authorized. Close test-owned browser resources.
+- **gRPC and WebSocket**. Reuse the project's client or supported native endpoints. Choose a stable correlation field and keep payloads out of metric names and tags.

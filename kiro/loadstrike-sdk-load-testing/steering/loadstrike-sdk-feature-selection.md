@@ -6,21 +6,21 @@ inclusion: always
 
 ## Plan Gates
 
-- Free supports basic HTTP scenarios, load simulations, thresholds, and local HTML/CSV/TXT/Markdown reports, with Free daily simulation-unit and scenario-code limits.
-- Pro adds event transports, tracking selectors, source-only reporting, grouped correlation, Redis correlation, Traffic Mix, accessibility checks, Browser Web Vitals, gRPC, WebSocket, and Trace-To-Test Autopilot.
-- Enterprise adds portal reporting, reporting sinks, custom sinks, custom worker plugins, runtime policies, cluster/distributed execution, and advanced coordinator/agent controls.
+- Free supports HTTP scenarios, simulations and standard local reports after account verification. Monthly usage limits and a minimum per run apply.
+- Pro adds SDK thresholds, report finalizer controls, event transports, tracking selectors, source-only reporting, grouped correlation, Redis correlation, Traffic Mix, accessibility checks, Browser Web Vitals, gRPC, WebSocket, and Trace-To-Test Autopilot.
+- Enterprise adds remote runner keys, portal reporting, reporting sinks, custom sinks, custom worker plugins, runtime policies, cluster/distributed execution, and advanced coordinator/agent controls.
 
 ## Basic API Tests
 
 Use a scenario with one or more steps and a load simulation.
 
-Use rate-based simulations for requests per interval and constant simulations for concurrent copies.
+Use rate-based simulations for offered scenario starts per interval and constant simulations for concurrent copies.
 
 ## Traffic Mix
 
 Use Traffic Mix on Pro and Enterprise plans when one total workload should be split by weighted shares across multiple scenarios.
 
-Example: 1000 rps total with weights 60, 30, 10 means approximately 600, 300, and 100 rps across three scenario lanes.
+At 1,000 offered scenario starts per second, shares of 60, 30 and 10 target 600, 300 and 100 starts respectively. Each invocation may make several requests.
 
 Do not implement this as three steps inside one scenario.
 
@@ -79,4 +79,4 @@ Use cluster settings on Enterprise only when the user needs distributed generati
 
 ## Trace-To-Test Autopilot
 
-Use Autopilot for safe starter scenarios from HAR, OpenTelemetry trace JSON, browser recordings, or source/destination message pairs. Check readiness and required bindings before building or running a generated scenario.
+Use Autopilot with a valid Pro or Enterprise runner key to generate starter scenarios from HAR, OpenTelemetry trace JSON, browser recordings, or source/destination message pairs. Check readiness and required bindings before building or running a generated scenario.

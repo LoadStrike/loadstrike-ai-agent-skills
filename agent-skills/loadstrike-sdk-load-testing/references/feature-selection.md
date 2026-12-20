@@ -4,9 +4,11 @@ Use this reference to select the correct LoadStrike feature before writing code.
 
 ## Plan Gates
 
-- Free: basic HTTP scenarios, load simulations, thresholds, and local HTML/CSV/TXT/Markdown reports. Keep Free examples small because the plan has daily simulation-unit and scenario-code limits.
-- Pro: all Free capabilities without Free usage limits, plus event transports, tracking selectors, source-only reporting, grouped correlation, Redis correlation, Traffic Mix, accessibility checks, Browser Web Vitals, gRPC, WebSocket, and Trace-To-Test Autopilot.
-- Enterprise: all Pro capabilities, plus portal reporting, reporting sinks, custom reporting sinks, custom worker plugins, runtime policies, cluster/distributed execution, and advanced coordinator/agent controls.
+Check the selected SDK version, mode and the user's current [plan](https://loadstrike.com/pricing). The SDK's validation result determines access. Listing a feature here does not grant it.
+
+- **Free** includes a verified account's HTTP workloads, simulations and standard local HTML, CSV, TXT and Markdown reports. Each accepted run counts toward a monthly allowance with a per-run minimum, even for a short smoke test. Check the current allowance before scheduling repeats.
+- **Pro** also covers SDK thresholds and report finalizer controls, event transports, tracking selectors, source-only reporting, grouped or Redis correlation, Traffic Mix, accessibility, Browser Web Vitals, gRPC, WebSocket and Trace-To-Test Autopilot.
+- **Enterprise** adds portal reporting, reporting sinks, custom worker plugins, runtime policies, local and distributed clusters, remote runner keys and advanced coordinator and agent controls. Respect the assigned limits.
 
 ## Scenarios And Steps
 
@@ -14,15 +16,15 @@ Use a scenario for an independently scheduled workload path, such as `checkout`,
 
 Use steps for measured operations inside that path, such as `POST /orders`, `GET /orders/{id}`, `publish order`, `wait for completion`, or `login submit`.
 
-Do not use steps to distribute 1000 rps into 600/300/100. That is a Traffic Mix.
+Use Traffic Mix when distributing one shared load across multiple scenarios.
 
 ## Load Simulations
 
 | Simulation | Use when |
 | --- | --- |
-| `Inject` | Fixed request rate per interval for a duration |
-| `InjectRandom` | Variable request rate between min and max |
-| `RampingInject` | Increasing request rate over a ramp |
+| `Inject` | Fixed rate of offered scenario starts per interval for a duration |
+| `InjectRandom` | Variable rate of offered starts between min and max |
+| `RampingInject` | Increasing rate of offered scenario starts over a ramp |
 | `KeepConstant` | Fixed concurrent copies for a duration |
 | `RampingConstant` | Gradually increasing concurrent copies |
 | `Pause` | Quiet gap between phases |
@@ -33,19 +35,19 @@ Do not use steps to distribute 1000 rps into 600/300/100. That is a Traffic Mix.
 
 Use Traffic Mix on Pro and Enterprise plans when one total load profile should be split across separate scenario lanes.
 
-Example: 1000 rps total with weights 60, 30, and 10 sends roughly 600 rps, 300 rps, and 100 rps across three scenarios. Weights do not have to add to 100, but percentages are easiest to read.
+At 1,000 offered starts per second, weights of 60, 30 and 10 target 600, 300 and 100 starts per second respectively. One invocation can make several requests. Weights do not have to add to 100, but percentages are easiest to read.
 
 Each lane remains a normal scenario with its own steps, thresholds, and reports. Portal data and sink events require Enterprise.
 
 ## Thresholds
 
-Use thresholds for pass/fail gates:
+Use Pro or Enterprise SDK thresholds for acceptance criteria. A predicate returns true for a pass and false for a failure. Check that each required evaluation was recorded.
 
 - Scenario threshold: whole workload error rate, request count, latency, or throughput.
 - Step threshold: one named operation latency or success rate.
 - Metric threshold: custom counters and gauges registered by the scenario.
 
-Avoid thresholds without acceptance criteria. If the user says "make it sensible", choose conservative defaults and label them as assumptions.
+Pass the full set in a single threshold call when a later call would replace earlier rules. Label any suggested target as a proposal until agreed.
 
 ## Warm-Up
 
@@ -140,7 +142,7 @@ Rules:
 
 ## Runtime Policies
 
-Use runtime policies when the user needs cross-cutting behavior around scenarios or steps:
+Use Enterprise runtime policies when the user needs cross-cutting behavior around scenarios or steps:
 
 - allow or block scenario execution dynamically
 - run setup/teardown checks around scenario execution
@@ -151,7 +153,7 @@ Do not use runtime policies for normal request code that belongs in a step.
 
 ## Worker Plugins
 
-Use worker plugins when the user wants custom data attached to the final run result or lifecycle hooks around worker/session execution.
+Use Enterprise custom worker plugins when the user wants custom data attached to the final run result or lifecycle hooks around worker/session execution.
 
 Keep plugin output concise and avoid secrets or PI data.
 
@@ -199,7 +201,7 @@ Rules:
 
 ## Clustered Runs
 
-Use Enterprise cluster settings when load generation must be distributed across machines. Use NATS coordination settings documented by the SDK. Keep node counts, cluster IDs, and target scenarios explicit.
+Use Enterprise cluster settings for local and distributed clusters. For separate NATS agents, supply the runner key only to the coordinator. Match agent versions and the exact roster required by the selected SDK and engine. Use NATS coordination settings documented by the SDK. Keep node counts, cluster IDs, and target scenarios explicit.
 
 ## Trace-To-Test Autopilot
 
@@ -212,5 +214,5 @@ Rules:
 - Supply a valid runner key in Autopilot options.
 - Inspect readiness and readiness failures.
 - Provide secret bindings, endpoint bindings, allowlists, base URL rewrite, and tracking selector as requested by readiness failures.
-- Build and run the scenario only when readiness is `Ready`.
+- Build the scenario only when readiness is `Ready`. Execution requires separate authorization for the target and bounded workload.
 - Treat generated code as a starter. Review and tune thresholds, load, data setup, and cleanup.

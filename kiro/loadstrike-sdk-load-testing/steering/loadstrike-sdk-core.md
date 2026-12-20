@@ -18,7 +18,7 @@ Use this steering file for every LoadStrike SDK task.
 
 - Scenarios are independently scheduled workload paths.
 - Steps are named measured operations inside a scenario.
-- Load simulations define request rate, concurrency, duration, ramping, randomness, pauses, or fixed iterations.
+- Load simulations define offered scenario starts, concurrency, duration, ramping, randomness, pauses, or fixed iterations.
 - Runners register scenarios or traffic mixes, apply runner configuration, and execute with a valid runner key.
 - Results include scenario stats, step stats, thresholds, metrics, generated reports, and sink status.
 
@@ -29,7 +29,7 @@ Use this steering file for every LoadStrike SDK task.
 3. Return success/failure through LoadStrike response helpers.
 4. Add load simulations or Traffic Mix.
 5. Add runner key from environment/config.
-6. Add reporting and thresholds only when required by the user.
+6. Use local reports by default. Require Pro or Enterprise for SDK thresholds.
 7. Dispose resources.
 
 ## Do Not

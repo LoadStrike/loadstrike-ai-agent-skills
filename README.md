@@ -1,23 +1,32 @@
+<img src="plugins/loadstrike/assets/icon.png" alt="LoadStrike" width="152">
+
 # LoadStrike AI Agent Skills
 
-Installable AI guidance for creating LoadStrike load, performance, stress, UI, accessibility, browser Web Vitals, transaction, event-stream, gRPC, WebSocket, and reporting tests in the user's chosen SDK language.
-
-This repository packages the same LoadStrike guidance for multiple AI coding agents:
-
-- Universal Agent Skill and OpenAI/Codex-compatible skill: `agent-skills/loadstrike-sdk-load-testing`
-- Kiro Power: `kiro/loadstrike-sdk-load-testing`
-- Kiro workspace steering template: `kiro/workspace-template/.kiro/steering`
-- Agent rule templates for Codex, Claude, Gemini, Cursor, Windsurf, GitHub Copilot, Roo, Continue, and generic `AGENTS.md` consumers: `agent-rules`
-
-## Decision: Kiro Power In This Repo
-
-A separate repository is not needed for Kiro. Kiro Powers are packaging around the same LoadStrike operating knowledge: `POWER.md`, optional MCP configuration, and optional steering or hooks. Keeping the Kiro Power in this repository avoids drift between the Agent Skill, Kiro steering files, and other agent rules while still giving Kiro users an installable bundle.
-
-Create a separate Kiro-only repository only if a marketplace, installer, or vendor distribution channel later requires a single-purpose package.
-
-Kiro packaging notes are based on Kiro's documented Power structure (`POWER.md`, optional MCP configuration, optional steering/hooks) and steering locations (`.kiro/steering/` for workspace, `~/.kiro/steering/` for global).
+Draft tests, review scenarios, compare local reports and prepare CI jobs with [LoadStrike for Codex and Claude Code](plugins/loadstrike/README.md). The four commands support C#, Go, Java, Python, TypeScript and JavaScript.
 
 ## Install
+
+### Codex and Claude Code plugin
+
+Install from the LoadStrike GitHub marketplace with the commands below, or [install locally](INSTALL.md) from a checkout or the [marketplace ZIP](https://github.com/LoadStrike/loadstrike-ai-agent-skills/releases). Start a new session in your project after installation.
+
+**Codex**
+
+```sh
+codex plugin marketplace add LoadStrike/loadstrike-ai-agent-skills
+codex plugin add loadstrike@loadstrike-tools
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add LoadStrike/loadstrike-ai-agent-skills
+claude plugin install loadstrike@loadstrike-tools
+```
+
+The optional [portal reports connector](portal-mcp/README.md) is installed separately. It requires an eligible Enterprise license and a portal that supports issuing report tokens. No server or runner key is needed for local drafting and review.
+
+Existing standalone users can continue using the installers below. Choose one installation method per assistant to avoid overlapping skills. The standalone installers replace a previous copy in the selected skills directory.
 
 ### Universal Agent Skill / OpenAI Codex
 
@@ -72,7 +81,7 @@ Copy the relevant file from `agent-rules` into the target project:
 
 ## Core Safety Rules
 
-Every package in this repo enforces these rules:
+The skills guide the assistant. The SDK and LoadStrike service enforce access at runtime.
 
 - Do not add code, configuration, instructions, or tests that skip, disable, bypass, override, or weaken LoadStrike licence validation.
 - Do not add user-facing options to override the licensing API URL.
@@ -85,14 +94,16 @@ Every package in this repo enforces these rules:
 - .NET: NuGet `LoadStrike`, .NET 8+
 - Java: Maven `com.loadstrike:loadstrike`, Java 17+
 - TypeScript and JavaScript: npm `@loadstrike/loadstrike-sdk`, Node.js 20+
-- Python: PyPI `LoadStrike`, import `loadstrike_sdk`, Python 3.9+
-- Go: module `loadstrike.com/sdk/go`, Go 1.24+
+- Python: PyPI `LoadStrike`, import `loadstrike_sdk`, Python 3.9.2+
+- Go: module `loadstrike.com/sdk/go`, Go 1.26.11+
 
-## Current Plan Gates
+## Current plan gates
 
-- Free: basic HTTP scenarios, simulations, thresholds, and local HTML/CSV/TXT/Markdown reports, with Free daily simulation-unit and scenario-code limits.
-- Pro: Free without Free usage limits, plus event transports, transaction tracking selectors, Traffic Mix, accessibility checks, Browser Web Vitals, gRPC, WebSocket, and Trace-To-Test Autopilot.
-- Enterprise: Pro plus portal reporting, reporting sinks, custom sinks, custom worker plugins, runtime policies, cluster/distributed execution, and advanced coordinator/agent controls.
+- **Free** covers basic HTTP, simulations and local HTML, CSV, TXT and Markdown reports. Accepted runs consume a monthly allowance with a minimum per run.
+- **Pro** adds SDK thresholds and report finalizers, event transports, tracking, Traffic Mix, accessibility, Web Vitals, gRPC, WebSocket and Trace-To-Test Autopilot.
+- **Enterprise** adds portal reporting, reporting sinks, custom worker plugins, runtime policies, cluster execution and remote runner keys.
+
+Use a valid runner key for every workload and for Autopilot generation. Local keys are tied to authorized hosts. Confirm the target, load and duration before executing. Check the [current plans](https://loadstrike.com/pricing) and [LoadStrike License Agreement](https://loadstrike.com/license-agreement). Installing this guidance changes no entitlements.
 
 ## What Agents Should Be Able To Create
 
@@ -110,12 +121,6 @@ Every package in this repo enforces these rules:
 - Enterprise clustered and distributed runs
 - Trace-To-Test Autopilot starter generation when the user has an eligible plan and a valid runner key
 
-## Validation
+## Maintenance
 
-Run:
-
-```powershell
-python "$env:USERPROFILE\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .\agent-skills\loadstrike-sdk-load-testing
-```
-
-Then inspect the copied rule file in the target agent before publishing.
+Update the universal skill and its references in `agent-skills/loadstrike-sdk-load-testing`. The plugin includes a self-contained copy so Git installs work without build scripts or symbolic links. After changes, run `python scripts/build-plugin.py --sync` with Python 3.9 or later. Review generated changes and update the other agent formats. See [verification and distribution](RELEASE.md) for the checks and separate archives.

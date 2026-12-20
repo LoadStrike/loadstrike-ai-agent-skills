@@ -1,0 +1,4 @@
+interface:
+  display_name: "LoadStrike SDK Load Testing"
+  short_description: "Draft tests, review results and prepare CI checks"
+  default_prompt: "Use $loadstrike:test to draft a bounded HTTP smoke test for this project with local reports. Do not run it."

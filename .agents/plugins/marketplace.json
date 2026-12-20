@@ -1,0 +1,10 @@
+{
+  "name": "loadstrike-tools",
+  "interface": { "displayName": "LoadStrike Tools" },
+  "plugins": [{
+    "name": "loadstrike",
+    "source": { "source": "local", "path": "./plugins/loadstrike" },
+    "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+    "category": "Developer Tools"
+  }]
+}

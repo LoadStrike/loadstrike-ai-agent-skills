@@ -2,12 +2,14 @@
 
 ## Package Names
 
+These baselines describe the current SDKs. Check the exact release in the project before changing dependencies.
+
 | Language | Package | Runtime baseline | Runner key method |
 | --- | --- | --- | --- |
 | C# | NuGet `LoadStrike` | .NET 8+ | `.WithRunnerKey(...)` |
-| Go | `loadstrike.com/sdk/go` | Go 1.24+ | `.WithRunnerKey(...)` |
+| Go | `loadstrike.com/sdk/go` | Go 1.26.11+ | `.WithRunnerKey(...)` |
 | Java | Maven `com.loadstrike:loadstrike` | Java 17+ | `.withRunnerKey(...)` |
-| Python | PyPI `LoadStrike`, import `loadstrike_sdk` | Python 3.9+ | `.with_runner_key(...)` |
+| Python | PyPI `LoadStrike`, import `loadstrike_sdk` | Python 3.9.2+ | `.with_runner_key(...)` |
 | TypeScript | npm `@loadstrike/loadstrike-sdk` | Node.js 20+ | `.withRunnerKey(...)` |
 | JavaScript | npm `@loadstrike/loadstrike-sdk` | Node.js 20+ | `.withRunnerKey(...)` |
 
@@ -15,12 +17,13 @@
 
 | Concept | C# | Go | Java | Python | TypeScript/JavaScript |
 | --- | --- | --- | --- | --- | --- |
-| Runner | `LoadStrikeRunner` | `LoadStrikeRunner` or `Create()` | `LoadStrikeRunner` | `LoadStrikeRunner` | `LoadStrikeRunner` |
-| Scenario | `LoadStrikeScenario.Create` | `LoadStrikeScenario.Create` or `CreateScenario` | `LoadStrikeScenario.create` | `LoadStrikeScenario.create` | `LoadStrikeScenario.create` |
+| Runner | `LoadStrikeRunner` | `RegisterScenarios(...)` or `Create()` | `LoadStrikeRunner` | `LoadStrikeRunner` | `LoadStrikeRunner` |
+| Scenario | `LoadStrikeScenario.Create` | `CreateScenario` | `LoadStrikeScenario.create` | `LoadStrikeScenario.create` | `LoadStrikeScenario.create` |
 | Step | `LoadStrikeStep.Run` | `LoadStrikeStep.Run` | `LoadStrikeStep.run` | `LoadStrikeStep.run` | `LoadStrikeStep.run` |
 | Response | `LoadStrikeResponse.Ok/Fail` | `LoadStrikeResponse.Ok/Fail` | `LoadStrikeResponse.ok/fail` | `LoadStrikeResponse.ok/fail` | `LoadStrikeResponse.ok/fail` |
 | Simulation | `LoadStrikeSimulation.Inject` | `LoadStrikeSimulation.Inject` | `LoadStrikeSimulation.inject` | `LoadStrikeSimulation.inject` | `LoadStrikeSimulation.inject` |
-| Portal reporting | `.WithPortalReporting()` | `.WithPortalReporting()` | `.withPortalReporting()` | `.with_portal_reporting()` | `.withPortalReporting()` |
+| Load Engine V2 | `.UseLoadEngineV2()` | `.UseLoadEngineV2()` | `.useLoadEngineV2()` | `.use_load_engine_v2()` | `.useLoadEngineV2()` |
+| Enterprise portal reporting | `.WithPortalReporting()` | `.WithPortalReporting()` | `.withPortalReporting()` | `.with_portal_reporting()` | `.withPortalReporting()` |
 
 ## Pro/Enterprise Helper Names
 
@@ -47,7 +50,7 @@
 ## C# Notes
 
 - Prefer NUnit, xUnit, MSTest, or the user's existing test framework if the user asks for a test.
-- Use `appsettings.json`, user secrets, or environment variables for runner keys.
+- Use user secrets, environment variables or an untracked configuration file for runner keys.
 - Dispose shared `HttpClient` or browser resources after the run when they are test-owned.
 
 ## Go Notes

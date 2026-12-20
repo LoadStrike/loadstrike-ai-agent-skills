@@ -1,0 +1,13 @@
+{
+  "name": "loadstrike-tools",
+  "owner": {
+    "name": "LoadStrike"
+  },
+  "plugins": [
+    {
+      "name": "loadstrike",
+      "source": "./plugins/loadstrike"
+    }
+  ],
+  "description": "LoadStrike guidance for writing and reviewing SDK tests."
+}
