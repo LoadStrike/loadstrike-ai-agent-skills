@@ -98,7 +98,7 @@ def check_package(sync):
     return sorted(files)
 
 
-def package(label, root, paths, version=VERSION):
+def package(label, root, paths, version=VERSION, overlay=None):
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError(f"Invalid version for {label}")
     archive = ROOT / "dist" / f"loadstrike-{label}-{version}.zip"
@@ -106,7 +106,24 @@ def package(label, root, paths, version=VERSION):
     with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
         for path in paths:
             bundle.write(root / path, path)
+        for path, source in (overlay or {}).items():
+            bundle.write(source, path)
     print(archive)
+
+
+def package_hosted(paths):
+    hosted = ROOT / "openai-hosted"
+    manifest = json.loads((hosted / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+    if manifest["name"] != MANIFEST["name"]:
+        raise ValueError("Hosted and local plugin names must match")
+    overlay = {}
+    for name in (".codex-plugin/plugin.json", ".mcp.json", "README.md", "skills/plan/SKILL.md"):
+        source = hosted / name
+        if source.is_symlink() or not source.resolve().is_relative_to(hosted.resolve()):
+            raise ValueError(f"Use regular files only: {name}")
+        overlay[name] = source
+    shared = [p for p in paths if p != "plugin.json" and p not in overlay]
+    package("openai-hosted", PLUGIN, shared, manifest["version"], overlay)
 
 
 if __name__ == "__main__":
@@ -114,7 +131,9 @@ if __name__ == "__main__":
     parser.add_argument("--sync", action="store_true", help="Refresh tracked plugin copies from the canonical skill")
     paths = check_package(parser.parse_args().sync)
     package("marketplace", ROOT, ["INSTALL.md", *CATALOGS, *("plugins/loadstrike/" + p for p in paths)])
-    package("openai", PLUGIN, [p for p in paths if not p.startswith(".claude-plugin/")])
+    portable = [p for p in paths if not p.startswith(".claude-plugin/")]
+    package("openai", PLUGIN, portable)
+    package_hosted(portable)
     package("claude", PLUGIN, [p for p in paths if p != "plugin.json"])
     portal = ROOT / "portal-mcp"
     package("portal-mcp", portal, [

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "loadstrike": {
+      "url": "https://licensing.loadstrike.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": { "type": "none" }
+        }
+      }
+    }
+  }
+}

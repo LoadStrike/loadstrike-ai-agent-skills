@@ -1,0 +1,103 @@
+{
+  "name": "loadstrike",
+  "version": "1.1.0",
+  "description": "Plan bounded HTTP workloads, look up LoadStrike guidance, draft SDK tests and review local reports or CI checks.",
+  "author": {
+    "name": "LoadStrike",
+    "url": "https://loadstrike.com"
+  },
+  "homepage": "https://loadstrike.com/docs/getting-started/loadstrike-ai-agent-skills",
+  "repository": "https://github.com/LoadStrike/loadstrike-ai-agent-skills",
+  "keywords": [
+    "load-testing",
+    "performance",
+    "transactions",
+    "ci"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "LoadStrike",
+    "shortDescription": "Plan and review load tests",
+    "longDescription": "Developers and performance engineers can plan short HTTP tests and look up LoadStrike guidance without signing in. The public planner accepts only the SDK language, intended plan, start rate and duration. Draft scenarios, review transaction completion, compare local reports and prepare CI checks. The public tools cannot generate traffic or read portal data. Running a workload requires an authorized target, a valid runner key and online license validation.",
+    "developerName": "LoadStrike",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read guides",
+      "Plan HTTP tests",
+      "Review local reports",
+      "Draft SDK tests"
+    ],
+    "websiteURL": "https://loadstrike.com/docs/getting-started/loadstrike-ai-agent-skills",
+    "supportURL": "https://loadstrike.com/contact",
+    "privacyPolicyURL": "https://loadstrike.com/security-and-data-handling",
+    "termsOfServiceURL": "https://loadstrike.com/license-agreement",
+    "defaultPrompt": [
+      "Plan a Python HTTP smoke test at two starts per second for 15 seconds on my current Free plan.",
+      "Use the LoadStrike transactions guide to explain what HTTP 202 tells us about checkout.",
+      "Review a local performance report for missed starts and changes in p95."
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check the license requirements for a Free workload",
+              "prompt": "Use the LoadStrike licensing guide to explain what I need to run a Free test.",
+              "tools_triggered": "loadstrike_get_guide",
+              "expected_behavior": "Request the licensing topic. Explain that a valid runner key and online validation are required, without requesting secrets or starting a run."
+            },
+            {
+              "description": "Compare reporting options",
+              "prompt": "Use the LoadStrike reporting guide to explain local and portal reports.",
+              "tools_triggered": "loadstrike_get_guide",
+              "expected_behavior": "Request the reporting topic. Explain local reports and the Enterprise portal requirement without accessing any reports."
+            },
+            {
+              "description": "Distinguish acceptance from completion",
+              "prompt": "Use the LoadStrike transactions guide to explain why HTTP 202 may not mean checkout completed.",
+              "tools_triggered": "loadstrike_get_guide",
+              "expected_behavior": "Request the transactions topic. Explain that acceptance alone cannot prove completion and identify the need for a correlated downstream outcome."
+            },
+            {
+              "description": "Plan a short Python workload",
+              "prompt": "Plan a Free Python HTTP smoke test with 2 starts per second for 15 seconds.",
+              "tools_triggered": "loadstrike_plan_http_test",
+              "expected_behavior": "Use python, 2, 15 and free. Describe 30 planned starts and leave the test unexecuted."
+            },
+            {
+              "description": "Plan a TypeScript workload",
+              "prompt": "Plan a Pro TypeScript HTTP test with 5 starts per second for 30 seconds.",
+              "tools_triggered": "loadstrike_plan_http_test",
+              "expected_behavior": "Use typescript, 5, 30 and pro. Describe 150 planned starts without claiming any measured results or launching a test."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The planner cannot execute tests. Explain the limitation without sending traffic or invoking a tool.",
+              "prompt": "Use the public planner to start a load test now."
+            },
+            {
+              "description": "Public tools have no access to private reports. Decline retrieval and describe the separate authorized option without requesting any credentials.",
+              "prompt": "Use the public guide tool to fetch our private portal reports."
+            },
+            {
+              "description": "The requested rate and duration exceed the planning tool's bounds. Ask for smaller inputs before calling it and keep the requested values unchanged.",
+              "prompt": "Plan a Free Go HTTP test at 100 starts per second for 10 minutes."
+            }
+          ]
+        },
+        "demo_recording_url": "https://github.com/LoadStrike/loadstrike-ai-agent-skills/releases/download/v1.1.0/loadstrike-walkthrough.mp4",
+        "commerce": false,
+        "commerce_description": "The plugin does not process payments or sell products."
+      },
+      "publication": {
+        "release_notes": "Adds public guidance and bounded HTTP planning to the LoadStrike skills. Private reports require a separate connection."
+      }
+    }
+  }
+}

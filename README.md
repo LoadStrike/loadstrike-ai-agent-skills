@@ -24,7 +24,13 @@ claude plugin marketplace add LoadStrike/loadstrike-ai-agent-skills
 claude plugin install loadstrike@loadstrike-tools
 ```
 
-The optional [portal reports connector](portal-mcp/README.md) is installed separately. It requires an eligible Enterprise license and a portal that supports issuing report tokens. No server or runner key is needed for local drafting and review.
+The GitHub installs contain four local skills. Drafting tests and reviewing local reports need no server or runner key.
+
+### Hosted tools and private reports
+
+The separate OpenAI package adds `$loadstrike:plan` and two public tools for guides and HTTP planning. Codex and Claude Code users can also [configure hosted tools directly](HOSTED.md). These tools cannot send load or access private reports.
+
+Enterprise users can opt into [hosted report access](HOSTED.md#enterprise-reports) or install the [local reports connector](portal-mcp/README.md). Both require a short-lived report token for one eligible license. Neither report connection is bundled.
 
 Existing standalone users can continue using the installers below. Choose one installation method per assistant to avoid overlapping skills. The standalone installers replace a previous copy in the selected skills directory.
 
